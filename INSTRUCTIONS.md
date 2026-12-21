@@ -1,31 +1,14 @@
-# Pogo Panda 🐼
+# Nightmare Dash (v3)
 
-Hold to charge, release to jump. Land in the middle of a platform for a **PERFECT (+2)**.
-Env variable: `MAX_POWER` (0.5–3.0, default 1.0). It sets jump strength.
+Run, jump, eat fruit to keep energy up, stomp enemies, and rescue your friend at 2500 m.
+Env variable: `ENERGY_DRAIN` (0.5–3.0, default 1.0). Higher means energy drains faster.
 
-## 1. Run locally
-```bash
-pip3 install -r requirements.txt
-python3 app.py            # http://localhost:8080
-python3 -m ruff check . && python3 -m pytest -q
-```
-
-## 2. Docker
-```bash
-docker build -t pogo-panda .
-docker run -p 8080:8080 -e MAX_POWER=1.5 pogo-panda
-```
-
-## 3. Your turn (from memory)
-ECR `pogo-panda` → task def `pogo-panda-task` (container `panda`, port 8080, ARM64)
-→ cluster `pogo-cluster` → TG `pogo-tg` (IP, /health) → ALB `pogo-alb`
-→ service `pogo-service` (**public subnets, Public IP ON**: no NAT needed, so it's cheaper)
-→ CI/CD (same as Tower Stacker: new IAM role trust for the `pogo-panda` repo).
-
-## Names to remember
-| Thing | Name |
-|---|---|
-| ECR repo | pogo-panda |
-| Task family | pogo-panda-task |
-| Container | panda |
-| Cluster / Service | pogo-cluster / pogo-service |
+## Your tasks (Cloud/DevOps part)
+1. Copy these files over your `pogo-panda` repo (keep `.git` and `.github`).
+2. Run `python3 -m ruff check . && python3 -m pytest -q`.
+   **The tests fail on purpose.** Read the errors and fix `tests/test_app.py` yourself.
+3. Docker: build, run with `-e ENERGY_DRAIN=2`, play.
+4. Create a branch `v3-jungle-dash`, push it, open a Pull Request.
+5. Watch CI on the PR. Merge only when it's green ✅.
+6. Bonus: make `deploy.yml` set `ENERGY_DRAIN=1.2` in the task definition.
+7. Verify: new revision, zero downtime, v3 live.

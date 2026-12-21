@@ -14,17 +14,17 @@ APP_VERSION = os.environ.get("APP_VERSION", "v1")
 GIT_SHA = os.environ.get("GIT_SHA", "local")
 
 
-def read_max_power():
-    """MAX_POWER comes from the task definition (environment variable).
-    1.0 = normal jump, 1.5 = 50% stronger. Bad values fall back to 1.0."""
+def read_energy_drain():
+    """ENERGY_DRAIN comes from the task definition (environment variable).
+    1.0 = normal drain, 1.5 = energy runs out 50% faster. Bad values fall back to 1.0."""
     try:
-        speed = float(os.environ.get("MAX_POWER", "1.0"))
+        speed = float(os.environ.get("ENERGY_DRAIN", "1.0"))
         return min(max(speed, 0.5), 3.0)
     except ValueError:
         return 1.0
 
 
-MAX_POWER = read_max_power()
+ENERGY_DRAIN = read_energy_drain()
 
 _lock = threading.Lock()
 _requests_served = 0
@@ -64,7 +64,7 @@ def info():
         az=METADATA["az"],
         version=APP_VERSION,
         git_sha=GIT_SHA[:7],
-        max_power=MAX_POWER,
+        energy_drain=ENERGY_DRAIN,
         uptime_seconds=int(time.time() - STARTED_AT),
         requests_served=served,
     )

@@ -11,15 +11,15 @@ def test_health():
 
 def test_info_fields():
     data = client.get("/api/info").get_json()
-    for key in ("task_id", "az", "version", "max_power"):
+    for key in ("task_id", "az", "version", "energy_drain"):
         assert key in data
 
 
-def test_max_power_range():
-    assert 0.5 <= client.get("/api/info").get_json()["max_power"] <= 3.0
+def test_energy_drain_range():
+    assert 0.5 <= client.get("/api/info").get_json()["energy_drain"] <= 3.0
 
 
 def test_home_page():
     r = client.get("/")
     assert r.status_code == 200
-    assert b"Pogo Panda" in r.data
+    assert b"Nightmare Dash" in r.data
